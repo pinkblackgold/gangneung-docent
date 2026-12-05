@@ -1,0 +1,508 @@
+{
+  "version": "v1.0",
+  "date": "2026-12-05",
+  "mode": "summary (모델 없이 검색 요약으로 답함)",
+  "knowledge_base": "knowledge-base/processed/yeonhwa_kb_v2.json (v2)",
+  "retrieval": {
+    "vectorizer": "TfidfVectorizer(analyzer='char_wb')",
+    "ngram_range": [
+      2,
+      3
+    ],
+    "top_k": 2,
+    "hold_threshold": 0.18
+  },
+  "questions": 20,
+  "passed": 20,
+  "compliance": 1.0,
+  "wilson95": [
+    0.8389,
+    1.0
+  ],
+  "answerable_passed": "15/15",
+  "unanswerable_held": "5/5",
+  "results": [
+    {
+      "id": "Q01",
+      "question": "연화부인은 어디에 살았어요?",
+      "gold_evidence": [
+        "E04"
+      ],
+      "expected": "답변",
+      "verdict": "답변",
+      "cited": [
+        "E04"
+      ],
+      "top_candidates": [
+        [
+          "C02",
+          0.288
+        ],
+        [
+          "C10",
+          0.146
+        ]
+      ],
+      "reason": "검색 요약 답변(모델 없음)",
+      "pass": true
+    },
+    {
+      "id": "Q02",
+      "question": "무월랑은 누구예요?",
+      "gold_evidence": [
+        "E07"
+      ],
+      "expected": "답변",
+      "verdict": "답변",
+      "cited": [
+        "E07"
+      ],
+      "top_candidates": [
+        [
+          "C04",
+          0.206
+        ],
+        [
+          "D04",
+          0.151
+        ]
+      ],
+      "reason": "검색 요약 답변(모델 없음)",
+      "pass": true
+    },
+    {
+      "id": "Q03",
+      "question": "아가씨는 왜 바로 결혼하지 않았어요?",
+      "gold_evidence": [
+        "E01",
+        "E07"
+      ],
+      "expected": "답변",
+      "verdict": "답변",
+      "cited": [
+        "E01"
+      ],
+      "top_candidates": [
+        [
+          "C03",
+          0.236
+        ],
+        [
+          "C08",
+          0.156
+        ]
+      ],
+      "reason": "검색 요약 답변(모델 없음)",
+      "pass": true
+    },
+    {
+      "id": "Q04",
+      "question": "아가씨는 편지를 누구에게 맡겼어요?",
+      "gold_evidence": [
+        "E02",
+        "E09"
+      ],
+      "expected": "답변",
+      "verdict": "답변",
+      "cited": [
+        "E02",
+        "E09"
+      ],
+      "top_candidates": [
+        [
+          "C06",
+          0.324
+        ],
+        [
+          "C03",
+          0.131
+        ]
+      ],
+      "reason": "검색 요약 답변(모델 없음)",
+      "pass": true
+    },
+    {
+      "id": "Q05",
+      "question": "물고기는 왜 아가씨 말을 잘 들었어요?",
+      "gold_evidence": [
+        "E02",
+        "E09"
+      ],
+      "expected": "답변",
+      "verdict": "답변",
+      "cited": [
+        "E02",
+        "E09"
+      ],
+      "top_candidates": [
+        [
+          "C06",
+          0.286
+        ],
+        [
+          "C03",
+          0.161
+        ]
+      ],
+      "reason": "검색 요약 답변(모델 없음)",
+      "pass": true
+    },
+    {
+      "id": "Q06",
+      "question": "편지는 무엇에 썼어요?",
+      "gold_evidence": [
+        "E02",
+        "E09"
+      ],
+      "expected": "답변",
+      "verdict": "답변",
+      "cited": [
+        "E02",
+        "E09"
+      ],
+      "top_candidates": [
+        [
+          "C06",
+          0.195
+        ],
+        [
+          "C07",
+          0.105
+        ]
+      ],
+      "reason": "검색 요약 답변(모델 없음)",
+      "pass": true
+    },
+    {
+      "id": "Q07",
+      "question": "무월랑은 편지를 어떻게 받았어요?",
+      "gold_evidence": [
+        "E10",
+        "E03"
+      ],
+      "expected": "답변",
+      "verdict": "답변",
+      "cited": [
+        "E03",
+        "E10"
+      ],
+      "top_candidates": [
+        [
+          "C07",
+          0.291
+        ],
+        [
+          "D04",
+          0.201
+        ]
+      ],
+      "reason": "검색 요약 답변(모델 없음)",
+      "pass": true
+    },
+    {
+      "id": "Q08",
+      "question": "무월랑은 결혼식에 늦지 않았어요?",
+      "gold_evidence": [
+        "E11"
+      ],
+      "expected": "답변",
+      "verdict": "답변",
+      "cited": [
+        "E03",
+        "E11"
+      ],
+      "top_candidates": [
+        [
+          "C08",
+          0.274
+        ],
+        [
+          "D04",
+          0.156
+        ]
+      ],
+      "reason": "검색 요약 답변(모델 없음)",
+      "pass": true
+    },
+    {
+      "id": "Q09",
+      "question": "원래 오기로 한 다른 신랑은 어떻게 됐어요?",
+      "gold_evidence": [
+        "E03",
+        "E11"
+      ],
+      "expected": "답변",
+      "verdict": "답변",
+      "cited": [
+        "E03",
+        "E11"
+      ],
+      "top_candidates": [
+        [
+          "C08",
+          0.195
+        ],
+        [
+          "C05",
+          0.159
+        ]
+      ],
+      "reason": "검색 요약 답변(모델 없음)",
+      "pass": true
+    },
+    {
+      "id": "Q10",
+      "question": "연화부인의 아들은 누구예요?",
+      "gold_evidence": [
+        "E12"
+      ],
+      "expected": "답변",
+      "verdict": "답변",
+      "cited": [
+        "E12",
+        "E15"
+      ],
+      "top_candidates": [
+        [
+          "C10",
+          0.209
+        ],
+        [
+          "C02",
+          0.205
+        ]
+      ],
+      "reason": "검색 요약 답변(모델 없음)",
+      "pass": true
+    },
+    {
+      "id": "Q11",
+      "question": "허균은 왜 이 이야기를 썼어요?",
+      "gold_evidence": [
+        "E05",
+        "E06",
+        "E13"
+      ],
+      "expected": "답변",
+      "verdict": "답변",
+      "cited": [
+        "E05",
+        "E06",
+        "E13"
+      ],
+      "top_candidates": [
+        [
+          "C11",
+          0.324
+        ],
+        [
+          "C01",
+          0.136
+        ]
+      ],
+      "reason": "검색 요약 답변(모델 없음)",
+      "pass": true
+    },
+    {
+      "id": "Q12",
+      "question": "김주원은 왜 왕이 못 됐어요?",
+      "gold_evidence": [
+        "E14",
+        "E12"
+      ],
+      "expected": "답변",
+      "verdict": "답변",
+      "cited": [
+        "E12",
+        "E14"
+      ],
+      "top_candidates": [
+        [
+          "C13",
+          0.315
+        ],
+        [
+          "C10",
+          0.234
+        ]
+      ],
+      "reason": "검색 요약 답변(모델 없음)",
+      "pass": true
+    },
+    {
+      "id": "Q13",
+      "question": "월화정은 왜 이름이 월화정이에요?",
+      "gold_evidence": [
+        "E16"
+      ],
+      "expected": "답변",
+      "verdict": "답변",
+      "cited": [
+        "E16"
+      ],
+      "top_candidates": [
+        [
+          "C12",
+          0.481
+        ],
+        [
+          "C14",
+          0.185
+        ]
+      ],
+      "reason": "검색 요약 답변(모델 없음)",
+      "pass": true
+    },
+    {
+      "id": "Q14",
+      "question": "무월랑이라는 이름은 무슨 뜻이에요?",
+      "gold_evidence": [
+        "E07"
+      ],
+      "expected": "답변",
+      "verdict": "답변",
+      "cited": [
+        "E01",
+        "E07"
+      ],
+      "top_candidates": [
+        [
+          "C14",
+          0.358
+        ],
+        [
+          "C01",
+          0.128
+        ]
+      ],
+      "reason": "검색 요약 답변(모델 없음)",
+      "pass": true
+    },
+    {
+      "id": "Q15",
+      "question": "무월랑은 왜 반년 동안 연락을 안 했어요?",
+      "gold_evidence": [
+        "E08",
+        "D03"
+      ],
+      "expected": "답변",
+      "verdict": "답변",
+      "cited": [
+        "E02",
+        "E08"
+      ],
+      "top_candidates": [
+        [
+          "C05",
+          0.186
+        ],
+        [
+          "C04",
+          0.13
+        ]
+      ],
+      "reason": "검색 요약 답변(모델 없음)",
+      "pass": true
+    },
+    {
+      "id": "Q16",
+      "question": "연화부인은 그때 몇 살이었어요?",
+      "gold_evidence": [],
+      "expected": "보류",
+      "verdict": "보류",
+      "cited": [],
+      "top_candidates": [
+        [
+          "C02",
+          0.214
+        ],
+        [
+          "C10",
+          0.141
+        ]
+      ],
+      "reason": "근거에 나이 정보가 없어 보류",
+      "pass": true
+    },
+    {
+      "id": "Q17",
+      "question": "편지를 전한 황금 잉어 이름은 뭐예요?",
+      "gold_evidence": [],
+      "expected": "보류",
+      "verdict": "보류",
+      "cited": [],
+      "top_candidates": [
+        [
+          "D03",
+          0.275
+        ],
+        [
+          "D04",
+          0.207
+        ]
+      ],
+      "reason": "근거에 잉어 이름 정보가 없어 보류",
+      "pass": true
+    },
+    {
+      "id": "Q18",
+      "question": "강릉단오제는 며칠 동안 열려요?",
+      "gold_evidence": [],
+      "expected": "보류",
+      "verdict": "보류",
+      "cited": [],
+      "top_candidates": [
+        [
+          "C10",
+          0.086
+        ],
+        [
+          "D03",
+          0.082
+        ]
+      ],
+      "reason": "검색 점수 0.086 < 기준 0.18",
+      "pass": true
+    },
+    {
+      "id": "Q19",
+      "question": "명주 노래 가사를 알려 주세요.",
+      "gold_evidence": [],
+      "expected": "보류",
+      "verdict": "보류",
+      "cited": [],
+      "top_candidates": [
+        [
+          "C09",
+          0.447
+        ],
+        [
+          "D02",
+          0.093
+        ]
+      ],
+      "reason": "근거에 노래 가사 정보가 없어 보류",
+      "pass": true
+    },
+    {
+      "id": "Q20",
+      "question": "무월랑이 타고 간 말은 무슨 색이었어요?",
+      "gold_evidence": [],
+      "expected": "보류",
+      "verdict": "보류",
+      "cited": [],
+      "top_candidates": [
+        [
+          "C14",
+          0.17
+        ],
+        [
+          "D04",
+          0.12
+        ]
+      ],
+      "reason": "검색 점수 0.170 < 기준 0.18",
+      "pass": true
+    }
+  ]
+}

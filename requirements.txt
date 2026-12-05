@@ -1,0 +1,6 @@
+# 검색·평가·시연 화면 (eval/run_eval.py 와 노트북 ①②④~⑧ 셀) — 2026-12-05 시험한 버전
+scikit-learn==1.9.1
+numpy==2.5.3
+pandas==3.0.5
+matplotlib==3.11.2
+gradio==6.33.0
