@@ -1,0 +1,21 @@
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EXAMPLES=['연화부인은 어디에 살았어요?','편지는 누가 전해 줬어요?','월화정은 왜 이름이 월화정이에요?','연화부인은 몇 살이었어요?'];
+const out=document.getElementById('out'),qEl=document.getElementById('q');
+function label(e){const v=EV[e],s=SRC[v.source_id];return `${e} ${s.title} 제${v.para}문단 [${s.grade}]`}
+function render(q){
+  if(!q.trim()){return}
+  const r=ask(q),hold=r.verdict!=='답변';
+  out.className='card glass'+(hold?' hold':'');
+  let h=`<div class="who">${hold?'🤔 이건 아직 몰라요':'🪷 도슨트의 대답'}</div><p class="ans">${esc(r.answer)}</p>`;
+  if(r.ev.length){h+='<div class="src"><h3>📜 어디에 나오나요? <span style="font-weight:400;color:var(--mute)">(눌러서 기록 보기)</span></h3>'+
+    r.ev.map(e=>`<details><summary>${esc(label(e))}</summary><p>${esc(EV[e].ko)}</p></details>`).join('')+'</div>'}
+  h+=`<div class="meta">판정: ${r.verdict} · 검색 후보: ${esc(r.cand.map(c=>c.join(' ')).join(', '))} · ${esc(r.why)}</div>`;
+  out.innerHTML=h}
+document.getElementById('ex').innerHTML=EXAMPLES.map(e=>`<button type="button">${esc(e)}</button>`).join('');
+document.getElementById('ex').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;qEl.value=b.textContent;render(b.textContent);show()});
+function show(){const r=out.getBoundingClientRect();if(r.top>innerHeight*.6||r.top<0)out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+document.getElementById('f').addEventListener('submit',ev=>{ev.preventDefault();render(qEl.value);qEl.blur();show()});
+qEl.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();render(qEl.value);qEl.blur();show()}});
+qEl.value='편지는 누가 전해 줬어요?';render(qEl.value);
+}
+</script>
