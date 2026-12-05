@@ -37,10 +37,23 @@
 - 모델 답이 형식에 맞지 않으면 검색된 요약 글로 답합니다.
 - 웹 버전은 모델 없이 ①~③과 검색 요약 답변만 브라우저에서 실행합니다.
 
-## 결과
+## 결과 (v1.0)
 
-평가 질문 20개(근거 있는 15개 + 근거 없는 5개)에서 **판정조건 준수율 20/20**.
-실험 과정과 한계는 [docs/results.md](docs/results.md)에 정리했습니다.
+평가 질문 20개(근거 있는 15개 + 근거 없는 5개)에서 **판정조건 준수율 20/20 (95% 신뢰구간 하한 83.9%)**.
+근거 있는 질문 15/15에 답하고, 근거 없는 질문 5/5를 보류했습니다.
+
+- 숫자는 모두 [eval/results_v1.0.json](eval/results_v1.0.json)에서 가져왔고, 질문별 판정도 그 파일에 있습니다.
+- 실험 과정과 한계: [docs/results.md](docs/results.md) · 모델 정보와 라이선스: [docs/model_card.md](docs/model_card.md) · 버전: [CHANGELOG.md](CHANGELOG.md)
+
+## 결과 다시 만들기
+
+```bash
+pip install -r requirements.txt     # 시험한 버전으로 고정
+python eval/run_eval.py             # → eval/results_v1.0.json (노트북 코드를 그대로 실행)
+node tests/test_web.js              # 웹 버전 점검
+```
+
+답변 모델까지 돌리려면 `requirements-llm.txt`를 설치하거나 코랩 노트북을 쓰세요. 노트북은 시드 42로 고정되어 있고, 쓴 패키지 버전을 출력합니다.
 
 ## 폴더 구조
 
@@ -52,10 +65,13 @@
 | `knowledge-base/SOURCES.md` | 자료 목록과 이용 원칙 |
 | `prompts/system-prompt.md` | 도슨트 시스템 프롬프트와 판정 규칙 |
 | `tests/yeonhwa_eval_v2.csv` | 평가 질문 20개와 기대 답·근거 |
+| `eval/run_eval.py`, `eval/results_v1.0.json` | 평가 실행 스크립트와 결과 파일 (보고서 숫자의 근거) |
 | `tests/test_web.js` | 웹 버전 자동 점검 (`node tests/test_web.js`) |
 | `app/web/index.html` | 휴대폰용 웹 버전 (파일 하나로 작동) |
 | `app/web/src/`, `app/web/build.py` | 웹 버전 원본 코드. 지식베이스가 바뀌면 `python app/web/build.py`로 다시 만들기 |
-| `docs/` | 실험 결과, 화면 캡처 |
+| `docs/` | 실험 결과, 모델 카드, 화면 캡처 |
+| `requirements.txt`, `requirements-llm.txt` | 패키지 버전 (검색·평가용 / 답변 모델용) |
+| `CHANGELOG.md` | 데이터·프롬프트·평가 결과의 버전 기록 |
 
 ## 지식베이스 구조
 
@@ -75,6 +91,6 @@
 
 ## 자료 이용 원칙
 
-- 공개 자료만 쓰고, 자료마다 제목·제공 기관·이용 방식을 기록합니다.
+- 공개 자료만 쓰고, 자료마다 제공 기관·항목 번호·이용조건을 기록합니다([SOURCES.md](knowledge-base/SOURCES.md)). 권리가 확인되지 않은 현대 글은 싣지 않고 주소만 남깁니다.
 - 옛 기록은 짧게 인용하고, 설명은 팀이 직접 쓴 문장으로 합니다.
 - 확인된 사실과 이해를 돕기 위해 꾸민 이야기를 구분해 표시합니다.
